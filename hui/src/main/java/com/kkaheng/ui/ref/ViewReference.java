@@ -6,6 +6,7 @@ import android.content.res.Resources;
 import android.content.res.TypedArray;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
+import android.os.Build;
 import android.util.TypedValue;
 import android.view.View;
 import android.view.ViewGroup;
@@ -53,7 +54,9 @@ public class ViewReference <T extends View, R extends ViewReference<T, R>> imple
     }
 
     public R touchForeground() {
-        ref.setForeground(getDrawable(android.R.attr.selectableItemBackground));
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            ref.setForeground(getDrawable(android.R.attr.selectableItemBackground));
+        }
         return self();
     }
 
@@ -63,7 +66,9 @@ public class ViewReference <T extends View, R extends ViewReference<T, R>> imple
     }
 
     public R touchCircleForeground() {
-        ref.setForeground(getDrawable(android.R.attr.selectableItemBackgroundBorderless));
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            ref.setForeground(getDrawable(android.R.attr.selectableItemBackgroundBorderless));
+        }
         return self();
     }
 
@@ -101,7 +106,9 @@ public class ViewReference <T extends View, R extends ViewReference<T, R>> imple
     }
 
     public R foreground(Drawable foreground) {
-        ref.setForeground(foreground);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            ref.setForeground(foreground);
+        }
         return self();
     }
 
@@ -114,7 +121,9 @@ public class ViewReference <T extends View, R extends ViewReference<T, R>> imple
     }
 
     public R foregroundTint(ColorStateList list) {
-        ref.setForegroundTintList(list);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            ref.setForegroundTintList(list);
+        }
         return self();
     }
 
@@ -501,10 +510,9 @@ public class ViewReference <T extends View, R extends ViewReference<T, R>> imple
         Resources res = getContext().getResources();
         String type = res.getResourceTypeName(id);
         if ("attr".equals(type)) {
-            TypedArray t = getContext().obtainStyledAttributes(new int[]{id});
-            Drawable d = t.getDrawable(0);
-            t.recycle();
-            return d;
+            try (TypedArray t = getContext().obtainStyledAttributes(new int[]{id})) {
+                return t.getDrawable(0);
+            }
         }
         return ContextCompat.getDrawable(getContext(), id);
     }
