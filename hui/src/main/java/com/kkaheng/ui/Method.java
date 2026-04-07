@@ -6,6 +6,4 @@ public interface Method <T extends ViewReference<?>> {
 
     void call(T ref);
 
-    default void dp2px() {}
-
 }
