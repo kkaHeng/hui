@@ -2,7 +2,7 @@
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![API](https://img.shields.io/badge/API-21%2B-brightgreen.svg)](https://android-arsenal.com/api?level=21)
-[![Version](https://img.shields.io/badge/version-26.4.1-orange.svg)](https://jitpack.io/#com.ahheng.ui/hui)
+[![Version](https://img.shields.io/badge/version-26.5.1-orange.svg)](https://jitpack.io/#com.ahheng.ui/hui)
 
 ## 介绍
 
