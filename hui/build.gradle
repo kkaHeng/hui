@@ -1,5 +1,7 @@
 plugins {
     alias(libs.plugins.android.library)
+    id 'maven-publish'
+
 }
 
 android {
@@ -8,8 +10,8 @@ android {
 
     defaultConfig {
         minSdk 21
-        versionName "26.4.1"
-        versionCode 26040301
+        versionName project.findProperty('version.name')
+        versionCode 26050801
     }
 
     buildTypes {
@@ -22,8 +24,29 @@ android {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
     }
+
+    publishing {
+        singleVariant('release') {
+            withSourcesJar()
+        }
+    }
+
 }
 
 dependencies {
-    implementation libs.androidx.appcompat
+}
+
+group = 'com.github.kkaHeng'
+
+afterEvaluate {
+    publishing {
+        publications {
+            release(MavenPublication) {
+                from components.release
+                groupId = 'com.github.kkaHeng'
+                artifactId = 'hui'
+                version = project.findProperty('version.name') ?: '26.5.1'
+            }
+        }
+    }
 }

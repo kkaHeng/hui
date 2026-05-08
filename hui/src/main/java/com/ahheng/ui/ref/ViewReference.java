@@ -11,8 +11,6 @@ import android.util.TypedValue;
 import android.view.View;
 import android.view.ViewGroup;
 
-import androidx.core.content.ContextCompat;
-
 import com.ahheng.ui.util.HuiMod;
 
 import java.util.Objects;
@@ -514,7 +512,7 @@ public class ViewReference <T extends View, R extends ViewReference<T, R>> imple
                 return t.getDrawable(0);
             }
         }
-        return ContextCompat.getDrawable(getHuiContext(), id);
+        return getHuiContext().getDrawable(id);
     }
 
 }
