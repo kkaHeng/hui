@@ -1,4 +1,4 @@
-package com.kkaheng.ui.app;
+package com.ahheng.ui.app;
 
 import android.graphics.Color;
 import android.graphics.Typeface;
@@ -13,7 +13,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.button.MaterialButton;
-import com.kkaheng.ui.HUI;
+import com.ahheng.ui.HUI;
 
 public class MainActivity extends AppCompatActivity implements HUI {
 

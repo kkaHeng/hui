@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-    namespace 'com.kkaheng.ui.app'
+    namespace 'com.ahheng.ui.app'
     compileSdk 35
 
     defaultConfig {

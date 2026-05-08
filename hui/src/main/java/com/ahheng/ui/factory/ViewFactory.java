@@ -1,9 +1,9 @@
-package com.kkaheng.ui.factory;
+package com.ahheng.ui.factory;
 
 import android.content.Context;
 import android.view.View;
 
-import com.kkaheng.ui.ref.ViewReference;
+import com.ahheng.ui.ref.ViewReference;
 
 public interface ViewFactory <T extends View, U extends ViewReference<T, ?>> {
 
