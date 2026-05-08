@@ -485,7 +485,7 @@ public class ViewReference <T extends View, R extends ViewReference<T, R>> imple
     }
 
     @Override
-    public Context getContext() {
+    public Context getHuiContext() {
         return ref.getContext();
     }
 
@@ -494,7 +494,7 @@ public class ViewReference <T extends View, R extends ViewReference<T, R>> imple
     }
 
     public int dp2px(float dp) {
-    	return (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, dp, getContext().getResources().getDisplayMetrics());
+    	return (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, dp, getHuiContext().getResources().getDisplayMetrics());
     }
 
     private ViewGroup.LayoutParams getLayoutParams() {
@@ -507,14 +507,14 @@ public class ViewReference <T extends View, R extends ViewReference<T, R>> imple
     }
 
     private Drawable getDrawable(int id) {
-        Resources res = getContext().getResources();
+        Resources res = getHuiContext().getResources();
         String type = res.getResourceTypeName(id);
         if ("attr".equals(type)) {
-            try (TypedArray t = getContext().obtainStyledAttributes(new int[]{id})) {
+            try (TypedArray t = getHuiContext().obtainStyledAttributes(new int[]{id})) {
                 return t.getDrawable(0);
             }
         }
-        return ContextCompat.getDrawable(getContext(), id);
+        return ContextCompat.getDrawable(getHuiContext(), id);
     }
 
 }

@@ -254,7 +254,7 @@ public class ViewGroupReference<T extends ViewGroup, R extends ViewGroupReferenc
     public <U extends View, V extends ViewReference<U, ?>> R view(ViewFactory<U, V> factory, Method<V> method) {
         Objects.requireNonNull(factory, "工厂为空");
         Objects.requireNonNull(method, "方法为空");
-        V r = factory.create(Objects.requireNonNull(getContext(), "上下文为空，请重写 getContext() 返回合适的上下文"));
+        V r = factory.create(Objects.requireNonNull(getHuiContext(), "上下文为空，请重写 getHuiContext() 返回合适的上下文"));
         ref.addView(r.ref);
         method.call(r);
         return self();
@@ -262,14 +262,14 @@ public class ViewGroupReference<T extends ViewGroup, R extends ViewGroupReferenc
 
     public <U extends View, V extends ViewReference<U, ?>> R view(ViewFactory<U, V> factory) {
         Objects.requireNonNull(factory, "工厂为空");
-        V r = factory.create(Objects.requireNonNull(getContext(), "上下文为空，请重写 getContext() 返回合适的上下文"));
+        V r = factory.create(Objects.requireNonNull(getHuiContext(), "上下文为空，请重写 getHuiContext() 返回合适的上下文"));
         ref.addView(r.ref);
         return self();
     }
 
     public <U extends View, V extends ViewReference<U, ?>> R view(ViewFactory<U, V> factory, int index) {
         Objects.requireNonNull(factory, "工厂为空");
-        V r = factory.create(Objects.requireNonNull(getContext(), "上下文为空，请重写 getContext() 返回合适的上下文"));
+        V r = factory.create(Objects.requireNonNull(getHuiContext(), "上下文为空，请重写 getHuiContext() 返回合适的上下文"));
         ref.addView(r.ref, index);
         return self();
     }
@@ -277,7 +277,7 @@ public class ViewGroupReference<T extends ViewGroup, R extends ViewGroupReferenc
     public <U extends View, V extends ViewReference<U, ?>> R view(ViewFactory<U, V> factory, int index, Method<V> method) {
         Objects.requireNonNull(factory, "工厂为空");
         Objects.requireNonNull(method, "方法为空");
-        V r = factory.create(Objects.requireNonNull(getContext(), "上下文为空，请重写 getContext() 返回合适的上下文"));
+        V r = factory.create(Objects.requireNonNull(getHuiContext(), "上下文为空，请重写 getHuiContext() 返回合适的上下文"));
         ref.addView(r.ref, index);
         method.call(r);
         return self();
@@ -285,7 +285,7 @@ public class ViewGroupReference<T extends ViewGroup, R extends ViewGroupReferenc
 
     public <U extends View, V extends ViewReference<U, ?>> R view(ViewFactory<U, V> factory, ViewGroup.LayoutParams params) {
         Objects.requireNonNull(factory, "工厂为空");
-        V r = factory.create(Objects.requireNonNull(getContext(), "上下文为空，请重写 getContext() 返回合适的上下文"));
+        V r = factory.create(Objects.requireNonNull(getHuiContext(), "上下文为空，请重写 getHuiContext() 返回合适的上下文"));
         ref.addView(r.ref, params);
         return self();
     }
@@ -293,7 +293,7 @@ public class ViewGroupReference<T extends ViewGroup, R extends ViewGroupReferenc
     public <U extends View, V extends ViewReference<U, ?>> R view(ViewFactory<U, V> factory, ViewGroup.LayoutParams params, Method<V> method) {
         Objects.requireNonNull(factory, "工厂为空");
         Objects.requireNonNull(method, "方法为空");
-        V r = factory.create(Objects.requireNonNull(getContext(), "上下文为空，请重写 getContext() 返回合适的上下文"));
+        V r = factory.create(Objects.requireNonNull(getHuiContext(), "上下文为空，请重写 getHuiContext() 返回合适的上下文"));
         ref.addView(r.ref, params);
         method.call(r);
         return self();
@@ -301,7 +301,7 @@ public class ViewGroupReference<T extends ViewGroup, R extends ViewGroupReferenc
 
     public <U extends View, V extends ViewReference<U, ?>> R view(ViewFactory<U, V> factory, int index, ViewGroup.LayoutParams params) {
         Objects.requireNonNull(factory, "工厂为空");
-        V r = factory.create(Objects.requireNonNull(getContext(), "上下文为空，请重写 getContext() 返回合适的上下文"));
+        V r = factory.create(Objects.requireNonNull(getHuiContext(), "上下文为空，请重写 getHuiContext() 返回合适的上下文"));
         ref.addView(r.ref, index, params);
         return self();
     }
@@ -309,7 +309,7 @@ public class ViewGroupReference<T extends ViewGroup, R extends ViewGroupReferenc
     public <U extends View, V extends ViewReference<U, ?>> R view(ViewFactory<U, V> factory, int index, ViewGroup.LayoutParams params, Method<V> method) {
         Objects.requireNonNull(factory, "工厂为空");
         Objects.requireNonNull(method, "方法为空");
-        V r = factory.create(Objects.requireNonNull(getContext(), "上下文为空，请重写 getContext() 返回合适的上下文"));
+        V r = factory.create(Objects.requireNonNull(getHuiContext(), "上下文为空，请重写 getHuiContext() 返回合适的上下文"));
         ref.addView(r.ref, index, params);
         method.call(r);
         return self();
@@ -317,7 +317,7 @@ public class ViewGroupReference<T extends ViewGroup, R extends ViewGroupReferenc
 
     public <U extends View, V extends ViewReference<U, ?>> R view(ViewFactory<U, V> factory, int width, int height) {
         Objects.requireNonNull(factory, "工厂为空");
-        V r = factory.create(Objects.requireNonNull(getContext(), "上下文为空，请重写 getContext() 返回合适的上下文"));
+        V r = factory.create(Objects.requireNonNull(getHuiContext(), "上下文为空，请重写 getHuiContext() 返回合适的上下文"));
         ref.addView(r.ref, width, height);
         return self();
     }
@@ -325,7 +325,7 @@ public class ViewGroupReference<T extends ViewGroup, R extends ViewGroupReferenc
     public <U extends View, V extends ViewReference<U, ?>> R view(ViewFactory<U, V> factory, int width, int height, Method<V> method) {
         Objects.requireNonNull(factory, "工厂为空");
         Objects.requireNonNull(method, "方法为空");
-        V r = factory.create(Objects.requireNonNull(getContext(), "上下文为空，请重写 getContext() 返回合适的上下文"));
+        V r = factory.create(Objects.requireNonNull(getHuiContext(), "上下文为空，请重写 getHuiContext() 返回合适的上下文"));
         ref.addView(r.ref, width, height);
         method.call(r);
         return self();
@@ -333,7 +333,7 @@ public class ViewGroupReference<T extends ViewGroup, R extends ViewGroupReferenc
 
     public <U extends ViewGroup, V extends ViewGroupReference<U, ?>> R layout(LayoutFactory<U, V> factory) {
         Objects.requireNonNull(factory, "工厂为空");
-        V r = factory.create(Objects.requireNonNull(getContext(), "上下文为空，请重写 getContext() 返回合适的上下文"));
+        V r = factory.create(Objects.requireNonNull(getHuiContext(), "上下文为空，请重写 getHuiContext() 返回合适的上下文"));
         ref.addView(r.ref);
         return self();
     }
@@ -341,7 +341,7 @@ public class ViewGroupReference<T extends ViewGroup, R extends ViewGroupReferenc
     public <U extends ViewGroup, V extends ViewGroupReference<U, ?>> R layout(LayoutFactory<U, V> factory, Method<V> method) {
         Objects.requireNonNull(factory, "工厂为空");
         Objects.requireNonNull(method, "方法为空");
-        V r = factory.create(Objects.requireNonNull(getContext(), "上下文为空，请重写 getContext() 返回合适的上下文"));
+        V r = factory.create(Objects.requireNonNull(getHuiContext(), "上下文为空，请重写 getHuiContext() 返回合适的上下文"));
         ref.addView(r.ref);
         method.call(r);
         return self();
@@ -349,7 +349,7 @@ public class ViewGroupReference<T extends ViewGroup, R extends ViewGroupReferenc
 
     public <U extends ViewGroup, V extends ViewGroupReference<U, ?>> R layout(LayoutFactory<U, V> factory, int index) {
         Objects.requireNonNull(factory, "工厂为空");
-        V r = factory.create(Objects.requireNonNull(getContext(), "上下文为空，请重写 getContext() 返回合适的上下文"));
+        V r = factory.create(Objects.requireNonNull(getHuiContext(), "上下文为空，请重写 getHuiContext() 返回合适的上下文"));
         ref.addView(r.ref, index);
         return self();
     }
@@ -357,7 +357,7 @@ public class ViewGroupReference<T extends ViewGroup, R extends ViewGroupReferenc
     public <U extends ViewGroup, V extends ViewGroupReference<U, ?>> R layout(LayoutFactory<U, V> factory, int index, Method<V> method) {
         Objects.requireNonNull(factory, "工厂为空");
         Objects.requireNonNull(method, "方法为空");
-        V r = factory.create(Objects.requireNonNull(getContext(), "上下文为空，请重写 getContext() 返回合适的上下文"));
+        V r = factory.create(Objects.requireNonNull(getHuiContext(), "上下文为空，请重写 getHuiContext() 返回合适的上下文"));
         ref.addView(r.ref, index);
         method.call(r);
         return self();
@@ -365,7 +365,7 @@ public class ViewGroupReference<T extends ViewGroup, R extends ViewGroupReferenc
 
     public <U extends ViewGroup, V extends ViewGroupReference<U, ?>> R layout(LayoutFactory<U, V> factory, ViewGroup.LayoutParams params) {
         Objects.requireNonNull(factory, "工厂为空");
-        V r = factory.create(Objects.requireNonNull(getContext(), "上下文为空，请重写 getContext() 返回合适的上下文"));
+        V r = factory.create(Objects.requireNonNull(getHuiContext(), "上下文为空，请重写 getHuiContext() 返回合适的上下文"));
         ref.addView(r.ref, params);
         return self();
     }
@@ -373,7 +373,7 @@ public class ViewGroupReference<T extends ViewGroup, R extends ViewGroupReferenc
     public <U extends ViewGroup, V extends ViewGroupReference<U, ?>> R layout(LayoutFactory<U, V> factory, ViewGroup.LayoutParams params, Method<V> method) {
         Objects.requireNonNull(factory, "工厂为空");
         Objects.requireNonNull(method, "方法为空");
-        V r = factory.create(Objects.requireNonNull(getContext(), "上下文为空，请重写 getContext() 返回合适的上下文"));
+        V r = factory.create(Objects.requireNonNull(getHuiContext(), "上下文为空，请重写 getHuiContext() 返回合适的上下文"));
         ref.addView(r.ref, params);
         method.call(r);
         return self();
@@ -381,7 +381,7 @@ public class ViewGroupReference<T extends ViewGroup, R extends ViewGroupReferenc
 
     public <U extends ViewGroup, V extends ViewGroupReference<U, ?>> R layout(LayoutFactory<U, V> factory, int index, ViewGroup.LayoutParams params) {
         Objects.requireNonNull(factory, "工厂为空");
-        V r = factory.create(Objects.requireNonNull(getContext(), "上下文为空，请重写 getContext() 返回合适的上下文"));
+        V r = factory.create(Objects.requireNonNull(getHuiContext(), "上下文为空，请重写 getHuiContext() 返回合适的上下文"));
         ref.addView(r.ref, index, params);
         return self();
     }
@@ -389,7 +389,7 @@ public class ViewGroupReference<T extends ViewGroup, R extends ViewGroupReferenc
     public <U extends ViewGroup, V extends ViewGroupReference<U, ?>> R layout(LayoutFactory<U, V> factory, int index, ViewGroup.LayoutParams params, Method<V> method) {
         Objects.requireNonNull(factory, "工厂为空");
         Objects.requireNonNull(method, "方法为空");
-        V r = factory.create(Objects.requireNonNull(getContext(), "上下文为空，请重写 getContext() 返回合适的上下文"));
+        V r = factory.create(Objects.requireNonNull(getHuiContext(), "上下文为空，请重写 getHuiContext() 返回合适的上下文"));
         ref.addView(r.ref, index, params);
         method.call(r);
         return self();
@@ -397,7 +397,7 @@ public class ViewGroupReference<T extends ViewGroup, R extends ViewGroupReferenc
 
     public <U extends ViewGroup, V extends ViewGroupReference<U, ?>> R layout(LayoutFactory<U, V> factory, int width, int height) {
         Objects.requireNonNull(factory, "工厂为空");
-        V r = factory.create(Objects.requireNonNull(getContext(), "上下文为空，请重写 getContext() 返回合适的上下文"));
+        V r = factory.create(Objects.requireNonNull(getHuiContext(), "上下文为空，请重写 getHuiContext() 返回合适的上下文"));
         ref.addView(r.ref, width, height);
         return self();
     }
@@ -405,7 +405,7 @@ public class ViewGroupReference<T extends ViewGroup, R extends ViewGroupReferenc
     public <U extends ViewGroup, V extends ViewGroupReference<U, ?>> R layout(LayoutFactory<U, V> factory, int width, int height, Method<V> method) {
         Objects.requireNonNull(factory, "工厂为空");
         Objects.requireNonNull(method, "方法为空");
-        V r = factory.create(Objects.requireNonNull(getContext(), "上下文为空，请重写 getContext() 返回合适的上下文"));
+        V r = factory.create(Objects.requireNonNull(getHuiContext(), "上下文为空，请重写 getHuiContext() 返回合适的上下文"));
         ref.addView(r.ref, width, height);
         method.call(r);
         return self();
@@ -621,7 +621,7 @@ public class ViewGroupReference<T extends ViewGroup, R extends ViewGroupReferenc
         Objects.requireNonNull(clazz, "组件类为空");
         try {
             return clazz.getConstructor(Context.class)
-                    .newInstance(getContext());
+                    .newInstance(getHuiContext());
         } catch (Exception e) {
             throw new RuntimeException("实例化组件失败：" + clazz.getName(), e);
         }

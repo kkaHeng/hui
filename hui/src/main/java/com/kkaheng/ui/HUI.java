@@ -58,7 +58,7 @@ public interface HUI extends HuiMod {
 
     default <T extends View, V extends ViewReference<T, V>> T view(Class<T> clazz, Method<V> method) {
         try {
-            Context ctx = Objects.requireNonNull(getContext(), "上下文为空，请重写 getContext() 返回合适的上下文");
+            Context ctx = Objects.requireNonNull(getHuiContext(), "上下文为空，请重写 getHuiContext() 返回合适的上下文");
             return view(Objects.requireNonNull(clazz, "组件类为空").getConstructor(Context.class).newInstance(ctx), method);
         } catch(Exception e) {
             throw new RuntimeException("实例化组件失败：" + clazz.getName(), e);
@@ -67,7 +67,7 @@ public interface HUI extends HuiMod {
 
     default <T extends ViewGroup, V extends ViewGroupReference<T, V>> T layout(Class<T> clazz, Method<V> method) {
         try {
-            Context ctx = Objects.requireNonNull(getContext(), "上下文为空，请重写 getContext() 返回合适的上下文");
+            Context ctx = Objects.requireNonNull(getHuiContext(), "上下文为空，请重写 getHuiContext() 返回合适的上下文");
             return layout(Objects.requireNonNull(clazz, "组件类为空").getConstructor(Context.class).newInstance(ctx), method);
         } catch(Exception e) {
             throw new RuntimeException("实例化组件失败：" + clazz.getName(), e);
@@ -77,7 +77,7 @@ public interface HUI extends HuiMod {
     default <T extends View, V extends ViewReference<T,?>> T view(ViewFactory<T, V> factory, Method<V> method) {
         Objects.requireNonNull(factory, "工厂为空");
         Objects.requireNonNull(method, "方法为空");
-        V ref = factory.create(Objects.requireNonNull(getContext(), "上下文为空，请重写 getContext() 返回合适的上下文"));
+        V ref = factory.create(Objects.requireNonNull(getHuiContext(), "上下文为空，请重写 getHuiContext() 返回合适的上下文"));
         method.call(ref);
         return ref.ref;
     }
@@ -85,7 +85,7 @@ public interface HUI extends HuiMod {
     default <T extends ViewGroup, V extends ViewGroupReference<T,?>> T layout(LayoutFactory<T, V> factory, Method<V> method) {
         Objects.requireNonNull(factory, "工厂为空");
         Objects.requireNonNull(method, "方法为空");
-        V ref = factory.create(Objects.requireNonNull(getContext(), "上下文为空，请重写 getContext() 返回合适的上下文"));
+        V ref = factory.create(Objects.requireNonNull(getHuiContext(), "上下文为空，请重写 getHuiContext() 返回合适的上下文"));
         method.call(ref);
         return ref.ref;
     }
@@ -111,7 +111,7 @@ public interface HUI extends HuiMod {
         Objects.requireNonNull(clazz, "组件类为空");
         Objects.requireNonNull(method, "方法为空");
         try {
-            Context ctx = Objects.requireNonNull(getContext(), "上下文为空，请重写 getContext() 返回合适的上下文");
+            Context ctx = Objects.requireNonNull(getHuiContext(), "上下文为空，请重写 getHuiContext() 返回合适的上下文");
             T view = clazz.getConstructor(Context.class).newInstance(ctx);
             method.call(factory.create(view));
             return view;
@@ -125,7 +125,7 @@ public interface HUI extends HuiMod {
         Objects.requireNonNull(clazz, "组件类为空");
         Objects.requireNonNull(method, "方法为空");
         try {
-            Context ctx = Objects.requireNonNull(getContext(), "上下文为空，请重写 getContext() 返回合适的上下文");
+            Context ctx = Objects.requireNonNull(getHuiContext(), "上下文为空，请重写 getHuiContext() 返回合适的上下文");
             T view = clazz.getConstructor(Context.class).newInstance(ctx);
             method.call(factory.create(view));
             return view;
